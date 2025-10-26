@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daet Public Market Office | Home</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 100%, #FFA07A 0%); 
+      min-height: 100vh;
+      padding-top: 100px;
+    }
+
+    .navbar {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-weight: bold;
+      color: #667eea !important;
+      font-size: 1.5rem;
+    }
+
+    .navbar-brand img {
+      border-radius: 10px;
+    }
+
+    .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      margin: 0 0.25rem;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: #667eea;
+      color: white !important;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .content-header {
+      text-align: center;
+      background-color: white;
+      padding: 3rem 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .content-header h1 {
+      color: #667eea;
+      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .content-header p {
+      color: #666;
+      font-size: 1.2rem;
+    }
+
+    .media-container {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .media-container h2 {
+      color: #667eea;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .video-wrapper,
+    .image-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    video {
+      width: 100%;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .market-image {
+      width: 100%;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      object-fit: cover;
+    }
+
+    .image-caption {
+      text-align: center;
+      color: #666;
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+
+    .features-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .feature-card i {
+      font-size: 3rem;
+      color: #667eea;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      color: #333;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .feature-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-brand {
+        font-size: 1.2rem;
+      }
+
+      .content-header h1 {
+        font-size: 2rem;
+      }
+
+      .content-header p {
+        font-size: 1rem;
+      }
+
+      .media-container h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .content-header h1 {
+        font-size: 1.5rem;
+      }
+
+      .media-container h2 {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* Footer Styles */
+    footer {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 3rem 0 1rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: white;
+      padding: 5px;
+    }
+
+    .footer-section p {
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-section i {
+      margin-right: 10px;
+      color: #FFA07A;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      background: #FFA07A;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 160, 122, 0.4);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-logo {
+        justify-content: center;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="menu.html">
+        <img src="assets/imgs/logo.jpeg" width="60" height="60" alt="Logo" onerror="this.style.display='none'">
+        <span>Daet Public Market Office</span>
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+        aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="menu.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="application.html">Application</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="renewal.html">Renewal</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="profile.html">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="login.html">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="content-header">
+      <h1>Welcome to the Daet Public Market</h1>
+      <p>Manage your applications and renewals with ease.</p>
+    </div>
+
+    <!-- Video Section -->
+    <div class="media-container">
+      <h2><i class="fas fa-video"></i> Market Overview </h2>
+      <div class="video-wrapper">
+        <video controls autoplay muted loop>
+          <source src="assets/videos/market_ad.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <!-- Image Section -->
+    <div class="media-container">
+      <h2><i class="fas fa-image"></i> Market Price Update</h2>
+      <div class="image-wrapper">
+        <img src="" alt="Daet Public Market" class="market-image" onerror="this.src='https://via.placeholder.com/800x450/667eea/ffffff?text=Daet+Public+Market'">
+      </div>
+      <p class="image-caption"></p>
+    </div>
+
+    <div class="features-section">
+      <div class="feature-card">
+        <i class="fas fa-file-alt"></i>
+        <h3>Easy Applications</h3>
+        <p>Submit your market clearance applications quickly and efficiently through our streamlined process.</p>
+      </div>
+      
+      <div class="feature-card">
+        <i class="fas fa-sync-alt"></i>
+        <h3>Quick Renewals</h3>
+        <p>Renew your existing clearances with just a few clicks and minimal documentation.</p>
+      </div>
+      
+      <div class="feature-card">
+        <i class="fas fa-user-check"></i>
+        <h3>Track Progress</h3>
+        <p>Monitor the status of your applications in real-time from your personalized dashboard.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <!-- About Section -->
+      <div class="footer-section">
+        <div class="footer-logo">
+          <img src="assets/imgs/logo.jpeg" alt="Market Clearance Logo" onerror="this.src='assets/imgs/logo-placeholder.png'">
+          <h3>Market Clearance</h3>
+        </div>
+        <p>Economic Sector</p>
+        <p>Public Utilities</p>
+        <p>Rene Rosales</p>
+        <p>Market Administrator</p>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-envelope"></i> Daet Public Market Office</p>
+        <p><i class="fas fa-map-marker-alt"></i> J. Lukban Street, Bagasbas Road, Brgy. VII, Daet, Philippines</p>
+      </div>
+
+      <!-- Connect Section -->
+      <div class="footer-section">
+        <h3>Connect With Us and About Us</h3>
+        <p>Follow us on social media for updates and announcements</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/daetpublicmarket" target="_blank" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="about_us.html" title="About Us">
+            <i class="fas fa-info-circle"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Market Clearance System. All rights reserved. | <a href="#" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Terms of Service</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Auto-highlight active nav link
+    document.addEventListener("DOMContentLoaded", () => {
+      const links = document.querySelectorAll(".nav-link");
+      const currentPage = window.location.pathname.split("/").pop();
+
+      links.forEach(link => {
+        const href = link.getAttribute("href");
+        if (href === currentPage) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+    });
+
+    // Close navbar on mobile when clicking a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const navbarCollapse = document.getElementById('navbarSupportedContent');
+        const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+        if (bsCollapse) {
+          bsCollapse.hide();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

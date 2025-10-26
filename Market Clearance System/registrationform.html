@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables */
+        :root {
+          --color-background: #f9f7f6;
+          --color-text: #000000;
+          --color-border: #ffe5d0;
+          --color-placeholder: #a3b8c9;
+          --color-primary: #667eea;
+          --color-primary-hover: #fcb07e;
+          --color-link: #fcb07e;
+          --color-divider: #ffe5d0;
+          --color-social-hover: #fff7f0;
+          --color-floating-label: #fcb07e;
+          --color-white: #fff;
+          --color-accent: #000000;
+          --color-accent-hover: #ffd6b3;
+        }
+
+        /* Reset */
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: "DM Sans", sans-serif;
+        }
+
+        body {
+          background: linear-gradient(135deg, #667eea 0%,  #FFA07A 100%);
+          color: var(--color-text);
+          min-height: 100vh;
+        }
+
+        .container {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 100vh;
+          padding: 40px 20px;
+        }
+
+        /* Form box */
+        .form-container {
+          position: relative;
+          background: linear-gradient(120deg, #fff 60%, #FFA07A 100%);
+          padding: 50px 40px;
+          width: 100%;
+          max-width: 450px;
+          border-radius: 18px;
+          border: 2px solid var(--color-border);
+          box-shadow: 0 8px 32px rgba(124, 196, 207, 0.08);
+          overflow: hidden;
+        }
+
+        .form-logo {
+          text-align: center;
+          margin-bottom: 15px;
+        }
+
+        .form-logo h2 {
+          font-size: 36px;
+          font-weight: bold;
+          color: #2d3a4a;
+          letter-spacing: 2px;
+        }
+
+        .form-header p {
+          color: var(--color-placeholder);
+          text-align: center;
+        }
+
+        .form-header h1 {
+          font-size: 28px;
+          color: var(--color-accent);
+          margin-top: 10px;
+          letter-spacing: 1px;
+          text-align: center;
+        }
+
+        /* Inputs */
+        .form-box {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          margin-top: 40px;
+        }
+
+        .input-group {
+          position: relative;
+          display: flex;
+        }
+
+        .input-field {
+          height: 48px;
+          padding-inline: 14px;
+          border: 2px solid var(--color-border);
+          border-radius: 10px;
+          width: 100%;
+          outline: none;
+          background: #fff7f0;
+          color: var(--color-text);
+          font-size: 16px;
+        }
+
+        .floating-label {
+          position: absolute;
+          top: 50%;
+          left: 12px;
+          transform: translateY(-50%);
+          color: var(--color-placeholder);
+          background-color: transparent;
+          padding-inline: 6px;
+          transition: all 0.3s ease;
+          pointer-events: none;
+          font-weight: 500;
+        }
+
+        .input-field:focus ~ .floating-label,
+        .input-field:not(:placeholder-shown) ~ .floating-label {
+          top: 0;
+          left: 12px;
+          transform: translateY(-50%);
+          font-size: 12px;
+          color: var(--color-primary);
+          background: #fff7f0;
+        }
+
+        .input-field:focus {
+          border-color: var(--color-primary);
+          background: #eaf6fa;
+        }
+
+        .input-field:not(:focus):not(:placeholder-shown) ~ .floating-label {
+          color: var(--color-floating-label);
+        }
+
+        .eye-icon {
+          position: absolute;
+          right: 15px;
+          top: 50%;
+          transform: translateY(-50%);
+          cursor: pointer;
+          font-size: 20px;
+          color: var(--color-placeholder);
+          transition: color 0.3s;
+        }
+
+        .eye-icon:hover {
+          color: var(--color-accent);
+        }
+
+        /* Checkbox + links */
+        .checkbox-group {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          font-size: 14px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+          cursor: pointer;
+        }
+
+        .form-link {
+          color: var(--color-link);
+          font-weight: 500;
+          transition: color 0.2s;
+          text-decoration: none;
+        }
+
+        .form-link:hover {
+          color: var(--color-accent);
+        }
+
+        /* Buttons */
+        .form-btn {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 48px;
+          background: none;
+          border: none;
+          outline: none;
+          border-radius: 10px;
+          cursor: pointer;
+          font-size: 16px;
+        }
+
+        .form-btn--submit {
+          background: linear-gradient(90deg, var(--color-primary) 60%, var(--color-accent) 100%);
+          color: var(--color-white);
+          font-size: 16px;
+          font-weight: 600;
+          margin-top: 20px;
+          transition: background 0.3s ease;
+          box-shadow: 0 2px 8px rgba(252, 176, 126, 0.08);
+        }
+
+        .form-btn--submit:hover {
+          background: linear-gradient(90deg, var(--color-accent-hover) 60%, var(--color-primary-hover) 100%);
+        }
+
+        /* Divider */
+        .form-divider {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          font-size: 14px;
+          color: var(--color-placeholder);
+          margin: 20px 0;
+          text-align: center;
+        }
+
+        .form-divider p {
+          text-align: center;
+        }
+
+        /* Blobs */
+        .form-blob {
+          position: absolute;
+          width: 200px;
+          height: 200px;
+          top: 0;
+          right: 0;
+          z-index: 0;
+        }
+
+        .blob-image {
+          position: absolute;
+          width: 200px;
+          height: 200px;
+          background: radial-gradient(circle, rgba(126, 196, 207, 0.4) 0%, rgba(252, 176, 126, 0.2) 100%);
+          border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+          pointer-events: none;
+          opacity: 0;
+          transform: scale(0.5) translateX(100px);
+        }
+
+        .blob-image--1 {
+          top: -170px;
+          right: -150px;
+          animation: welcomeIn 1.2s ease-out 0.3s forwards;
+          --final-opacity: 1;
+          filter: blur(2px) drop-shadow(0 0 30px #7ec4cf);
+        }
+
+        .blob-image--2 {
+          top: -165px;
+          right: -150px;
+          animation: welcomeIn 1.2s ease-out 0.6s forwards;
+          --final-opacity: 0.6;
+          filter: blur(4px) drop-shadow(0 0 20px #fcb07e);
+        }
+
+        .blob-image--3 {
+          top: -160px;
+          right: -150px;
+          animation: welcomeIn 1.2s ease-out 0.9s forwards;
+          --final-opacity: 0.3;
+          filter: blur(6px) drop-shadow(0 0 10px #ffd6b3);
+        }
+
+        @keyframes welcomeIn {
+          0% {
+            opacity: 0;
+            transform: scale(0.5) translateX(100px) rotate(180deg);
+          }
+          60% {
+            opacity: calc(var(--final-opacity) * 0.8);
+            transform: scale(1.1) translateX(-10px) rotate(200deg);
+          }
+          100% {
+            opacity: var(--final-opacity);
+            transform: scale(1) translateX(0px) rotate(205deg);
+          }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+          .form-container {
+            padding: 40px 20px;
+            border-radius: 12px;
+          }
+        }
+
+        .error-message {
+          color: #e74c3c;
+          font-size: 12px;
+          margin-top: 5px;
+          display: none;
+        }
+
+        .error-message.show {
+          display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <div class="form-blob">
+                <div class="blob-image blob-image--1"></div>
+                <div class="blob-image blob-image--2"></div>
+                <div class="blob-image blob-image--3"></div>
+            </div>
+
+            <div class="form-logo">
+                <h2>Registration Form</h2>
+            </div>
+
+            <div class="form-header">
+                <p>Create your account</p>
+                
+            </div>
+
+            <!-- REGISTER FORM -->
+            <form class="form-box" onsubmit="registerUser(event)">
+                <div class="input-group">
+                    <input type="text" id="fullname" class="input-field" placeholder=" " required>
+                    <label for="fullname" class="floating-label">Full Name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" class="input-field" placeholder=" " required>
+                    <label for="email" class="floating-label">Email address</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" class="input-field" placeholder=" " required>
+                    <label for="password" class="floating-label">Password</label>
+                    <div class="eye-icon" onclick="togglePassword('password')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="confirm-password" class="input-field" placeholder=" " required>
+                    <label for="confirm-password" class="floating-label">Confirm Password</label>
+                    <div class="eye-icon" onclick="togglePassword('confirm-password')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <div class="error-message" id="password-error">Passwords do not match</div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms-checkbox" required>
+                    <label for="terms-checkbox">I agree to the <a href="#" class="form-link">Terms & Conditions</a></label>
+                </div>
+
+                <button type="submit" class="form-btn form-btn--submit">Create Account</button>
+            </form>
+            <!-- END REGISTER FORM -->
+
+            <div class="form-divider">
+                <p>Already have an account? <a href="userlogin.html" class="form-link">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      function togglePassword(fieldId) {
+        const passwordInput = document.getElementById(fieldId);
+        const eyeIcon = passwordInput.parentElement.querySelector(".eye-icon");
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeIcon.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+            `;
+        } else {
+            passwordInput.type = "password";
+            eyeIcon.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            `;
+        }
+      }
+
+      function registerUser(event) {
+        event.preventDefault();
+        
+        const fullname = document.getElementById("fullname").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const termsAccepted = document.getElementById("terms-checkbox").checked;
+        const errorMessage = document.getElementById("password-error");
+
+        // Reset error message
+        errorMessage.classList.remove("show");
+
+        // Validate passwords match
+        if (password !== confirmPassword) {
+          errorMessage.classList.add("show");
+          return;
+        }
+
+        // Validate terms accepted
+        if (!termsAccepted) {
+          alert("Please accept the Terms & Conditions");
+          return;
+        }
+
+        // All validations passed
+        if (fullname && email && password) {
+          alert("Account created successfully!");
+          // Redirect to login page
+          window.location.href = "userlogin.html";
+        }
+      }
+    </script>
+</body>
+</html>
